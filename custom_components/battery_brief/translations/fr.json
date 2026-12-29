@@ -1,0 +1,169 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Battery Brief",
+        "description": "Toutes les piles de tes appareils sur une seule page, avec des alertes de pile basse et d'appareil muet. Battery Brief trouve tout seul les entités pile, et celles que tu ajouteras plus tard.",
+        "data": {
+          "admin_notify_target": "Téléphone admin",
+          "default_threshold": "Seuil de pile basse par défaut",
+          "unavailable_hours": "Délai avant l'alerte « ne répond plus »"
+        },
+        "data_description": {
+          "admin_notify_target": "Service ou entité de notification pour les alertes, par exemple notify.mobile_app_pixel_9. Prérempli si une autre de tes intégrations SDR le définit déjà. Laisse vide pour ne pas recevoir de notification.",
+          "default_threshold": "Une pile à ce niveau ou en dessous est basse. Réglable ensuite appareil par appareil dans le panneau (10 à 30 %).",
+          "unavailable_hours": "Un appareil à pile qui ne répond plus depuis ce délai est signalé. 24 h par défaut : les appareils sur pile se réveillent rarement."
+        }
+      }
+    },
+    "error": {
+      "invalid_target": "Saisis un service ou une entité de notification commençant par notify., par exemple notify.mobile_app_pixel_9."
+    },
+    "abort": {
+      "single_instance_allowed": "Battery Brief est déjà configuré."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options de Battery Brief",
+        "data": {
+          "admin_notify_target": "Téléphone admin",
+          "default_threshold": "Seuil de pile basse par défaut",
+          "unavailable_hours": "Délai avant l'alerte « ne répond plus »"
+        },
+        "data_description": {
+          "admin_notify_target": "Service ou entité de notification pour les alertes, par exemple notify.mobile_app_pixel_9. Prérempli si une autre de tes intégrations SDR le définit déjà. Laisse vide pour ne pas recevoir de notification.",
+          "default_threshold": "Une pile à ce niveau ou en dessous est basse. Réglable ensuite appareil par appareil dans le panneau (10 à 30 %).",
+          "unavailable_hours": "Un appareil à pile qui ne répond plus depuis ce délai est signalé. 24 h par défaut : les appareils sur pile se réveillent rarement."
+        }
+      }
+    },
+    "error": {
+      "invalid_target": "Saisis un service ou une entité de notification commençant par notify., par exemple notify.mobile_app_pixel_9."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "admin_notify_target": {
+        "name": "Téléphone admin"
+      },
+      "low_batteries": {
+        "name": "Piles basses"
+      },
+      "unavailable_batteries": {
+        "name": "Appareils à pile muets"
+      },
+      "pending_questions": {
+        "name": "Questions en attente"
+      },
+      "weakest_battery": {
+        "name": "Pile la plus faible"
+      },
+      "battery_age": {
+        "name": "Âge de la pile {name}"
+      }
+    }
+  },
+  "selector": {
+    "replaced_answer": {
+      "options": {
+        "yes": "Oui, pile remplacée",
+        "no": "Non",
+        "keep": "Oui, et garder le seuil dérogé",
+        "range": "Oui, et revenir dans la plage (30 %)"
+      }
+    },
+    "derogation_answer": {
+      "options": {
+        "confirm": "Confirmer le seuil proposé",
+        "refuse": "Refuser (seuil à 30 %)"
+      }
+    }
+  },
+  "issues": {
+    "hub_sdr_grouping": {
+      "title": "{title}",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "{title}",
+            "description": "{description}"
+          }
+        }
+      }
+    },
+    "new_batteries": {
+      "title": "Battery Brief : {count} pile(s) à identifier",
+      "description": "Battery Brief a trouvé {count} pile(s). Dis-lui lesquelles sont neuves : leur durée de vie sera mesurée dès aujourd'hui. Les autres sont suivies aussi, mais leur premier cycle compte comme partiel et ne sert pas à juger l'appareil.",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Quelles piles sont neuves ?",
+            "description": "Coche les appareils dont la pile vient d'être mise en place. Ne coche rien si tu ne sais pas.",
+            "data": {
+              "new": "Piles neuves"
+            }
+          }
+        },
+        "abort": {
+          "already_answered": "Cette question a déjà reçu une réponse."
+        }
+      }
+    },
+    "battery_replaced": {
+      "title": "{name} : pile remplacée ?",
+      "description": "Le niveau de {name} est remonté de {before} à {after}. Si tu as changé la pile, Battery Brief clôt le cycle de l'ancienne et note la date.",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "{name} : pile remplacée ?",
+            "description": "Réponds pour que la durée de vie de la pile soit juste.",
+            "data": {
+              "answer": "Réponse"
+            }
+          }
+        },
+        "abort": {
+          "already_answered": "Cette question a déjà reçu une réponse."
+        }
+      }
+    },
+    "battery_replaced_binary": {
+      "title": "{name} : pile remplacée ?",
+      "description": "La pile de {name} n'est plus signalée basse. Si tu l'as changée, Battery Brief note la date.",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "{name} : pile remplacée ?",
+            "description": "Réponds pour que la durée de vie de la pile soit juste.",
+            "data": {
+              "answer": "Réponse"
+            }
+          }
+        },
+        "abort": {
+          "already_answered": "Cette question a déjà reçu une réponse."
+        }
+      }
+    },
+    "threshold_derogation": {
+      "title": "{name} s'éteint vers {extinction}",
+      "description": "{name} a cessé de répondre alors qu'il annonçait encore {extinction} de pile, puis il est revenu avec une pile plus chargée : sa relève de niveau n'est pas fiable. Battery Brief propose de l'alerter à {threshold}, au-dessus de la plage normale (10 à 30 %). Ce seuil restera bloqué jusqu'au prochain changement de pile.",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Seuil dérogé pour {name}",
+            "description": "Si tu refuses, le seuil de cet appareil passe à 30 %, le maximum de la plage.",
+            "data": {
+              "answer": "Réponse"
+            }
+          }
+        },
+        "abort": {
+          "already_answered": "Cette question a déjà reçu une réponse."
+        }
+      }
+    }
+  }
+}

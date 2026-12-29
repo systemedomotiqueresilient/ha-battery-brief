@@ -1,0 +1,22 @@
+# Changelog
+
+Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon [SemVer](https://semver.org/lang/fr/).
+
+## [0.1.0] - 2026-12-29
+
+Première version, pour la demande d'entrée au catalogue du Marketplace.
+
+### Ajouté
+- Découverte automatique des piles : capteurs de classe « batterie » en % et capteurs binaires « pile basse », y compris ceux ajoutés plus tard (registre des entités). Suivi par identifiant du registre : un renommage d'entité est suivi.
+- Rechargeables exclus d'office (application mobile, appareils qui ont un capteur « en charge »), ainsi que les doublons de Battery Notes ; inclusion ou exclusion possible à la main.
+- Page « Battery Brief » (brique du Hub SDR, socle hub_sdr 0.3.4) : une barre par pile, du rouge au vert en passant par les couleurs intermédiaires, avec le seuil marqué ; sections Piles, Alertes et Historique.
+- Seuil de pile basse par défaut (15 %) et par appareil, dans la plage 10 à 30 %, avec hystérésis de 5 points.
+- Alerte « ne répond plus » après 24 h par défaut (6 à 168 h) ; plusieurs appareils muets d'une même intégration donnent un seul message « vérifie la passerelle ».
+- Relève biaisée : un appareil qui revient d'une absence avérée avec une pile bien plus chargée, alors qu'il n'était pas sous son seuil, est marqué « relève peu fiable » ; son seuil est relevé au niveau d'extinction appris plus 5 points, ou une dérogation au-dessus de 30 % est proposée à l'administrateur. Une dérogation confirmée grise le réglage du seuil jusqu'au prochain changement de pile, où l'administrateur choisit de la garder ou de revenir à 30 %.
+- Questions à l'administrateur (« pile neuve ? », « pile remplacée ? », « dérogation ? ») par une réparation, un bandeau dans la page et un récapitulatif sur le téléphone.
+- Durée de vie de chaque pile : la première découverte vaut mise en service ; cycles clos au remplacement confirmé ; vitesse de baisse en % par jour ; appareil signalé « à surveiller » quand sa pile baisse 3 fois plus vite que l'autonomie annoncée (facultative) ou que les appareils identiques. Un premier cycle partiel n'est jamais jugé.
+- Capteurs : piles basses, appareils muets, questions en attente, pile la plus faible, âge de chaque pile, téléphone admin.
+- Notifications groupées vers le téléphone admin, sans répétition. Convention commune : `admin_phone.py` 1.3.0 copié tel quel depuis ha-sdr (SHA-256 `38f74609…8ddf8`).
+- Compléments du Hub SDR : Battery Notes et Battery State Card.
+- Options, diagnostics sans noms ni identifiants, textes FR et EN, icône.
+- Barème de qualité (54 règles, argent) vérifié par `iqs_check.py` 1.1.0 ; manifest vérifié par `check_manifest.py` ; couverture de test d'au moins 95 % ; garde de tests « aucun accès disque sur la boucle ».
