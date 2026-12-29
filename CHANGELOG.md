@@ -2,6 +2,16 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon [SemVer](https://semver.org/lang/fr/).
 
+## [0.1.1] - 2026-12-29
+
+Retours du premier essai réel.
+
+### Ajouté
+- Dernier écran de l'ajout de l'intégration : où retrouver la page (menu de gauche sous le nom « Battery Brief », ou « Hub SDR » quand les pages SDR sont regroupées) et première étape à faire.
+
+### Corrigé
+- Une pile n'apparaît plus deux fois quand son appareil donne à la fois un niveau en % et un capteur binaire « pile basse » (Matter, Zigbee2MQTT) : le capteur binaire est exclu d'office, et réintégrable à la main.
+
 ## [0.1.0] - 2026-12-29
 
 Première version, pour la demande d'entrée au catalogue du Marketplace.

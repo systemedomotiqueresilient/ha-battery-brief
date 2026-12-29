@@ -21,6 +21,9 @@
     },
     "abort": {
       "single_instance_allowed": "Battery Brief est déjà configuré."
+    },
+    "create_entry": {
+      "where_to_find": "Battery Brief est prêt. Tu retrouves sa page dans le **menu de gauche, sous le nom « Battery Brief »**.\n\nSi une autre intégration SDR est déjà installée, Home Assistant te propose de regrouper leurs pages (Paramètres → Réparations) : Battery Brief se trouve alors dans **« Hub SDR »**, avec ses sections Piles, Alertes et Historique.\n\nPremière étape : dis-lui quelles piles sont neuves, dans Paramètres → Réparations ou en haut de sa page."
     }
   },
   "options": {

@@ -5,7 +5,7 @@ from typing import Final
 
 DOMAIN: Final = "battery_brief"
 NAME: Final = "Battery Brief"
-VERSION: Final = "0.1.0"
+VERSION: Final = "0.1.1"
 
 # Réglages de l'intégration (options)
 CONF_DEFAULT_THRESHOLD: Final = "default_threshold"

@@ -30,6 +30,7 @@ async def test_user_flow(hass: HomeAssistant, ha_deps, notifications) -> None:
         },
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["description"] == "where_to_find"  # dernier écran : où trouver la page
     assert result["data"] == {"admin_notify_target": "notify.mobile_app_phone"}
     assert result["options"] == {"default_threshold": 20, "unavailable_hours": 48}
     await hass.async_block_till_done()

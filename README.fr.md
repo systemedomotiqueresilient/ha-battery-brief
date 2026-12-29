@@ -41,7 +41,7 @@ Copie `custom_components/battery_brief/` dans `/config/custom_components/` et re
 
 ## Configuration
 
-*Paramètres → Appareils et services → Ajouter une intégration → Battery Brief*. Home Assistant 2026.3 ou plus récent.
+*Paramètres → Appareils et services → Ajouter une intégration → Battery Brief*. Home Assistant 2026.3 ou plus récent. Le dernier écran t'indique où retrouver sa page : dans le menu de gauche sous son nom, ou dans **Hub SDR** une fois les pages SDR regroupées.
 
 | Option | Effet | Par défaut |
 |---|---|---|
@@ -104,7 +104,7 @@ Toute entité d'une autre intégration, activée et présente dans le registre d
 - un **capteur** de classe *batterie*, en % (Zigbee, Z-Wave, Matter, Bluetooth, ESPHome…) ;
 - un **capteur binaire** de classe *batterie* (« pile basse »).
 
-Laissés de côté d'office, et réintégrables à la main : l'application mobile (téléphones), les appareils qui ont un capteur « en charge » (rechargeables), et les capteurs de pile créés par Battery Notes (ils recopient la pile d'un autre appareil).
+Laissés de côté d'office, et réintégrables à la main : l'application mobile (téléphones), les appareils qui ont un capteur « en charge » (rechargeables), les capteurs de pile créés par Battery Notes (ils recopient la pile d'un autre appareil), et le capteur binaire « pile basse » d'un appareil qui donne déjà son niveau en % (Matter et Zigbee2MQTT donnent souvent les deux).
 
 ## Limites connues
 

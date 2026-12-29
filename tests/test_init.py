@@ -49,13 +49,25 @@ async def test_discovery_rules(hass: HomeAssistant, ha_deps, add_battery, notifi
         device_id=vacuum.device_id,
         original_device_class="battery_charging",
     )
+    # Appareil Matter ou Zigbee2MQTT : un niveau en % et un binaire « pile basse »
+    smoke = add_battery("smoke", "55")
+    registry.async_get_or_create(
+        "binary_sensor",
+        "zha",
+        "smoke_low",
+        suggested_object_id="smoke_low",
+        device_id=registry.async_get(smoke).device_id,
+        original_device_class="battery",
+    )
     off = add_battery("off", "50")
     registry.async_update_entity(off, disabled_by=er.RegistryEntryDisabler.USER)
 
     entry = await setup_entry(hass)
     runtime: BatteryBriefRuntime = entry.runtime_data
     tracked = {rec["entity_id"] for rec in runtime.records.values()}
-    assert tracked == {door, flag, phone, mirror, charger}
+    assert tracked == {door, flag, phone, mirror, charger, smoke, "binary_sensor.smoke_low"}
+    assert runtime.excluded(_rid(runtime, "binary_sensor.smoke_low"))  # doublon du niveau
+    assert not runtime.excluded(_rid(runtime, smoke))
     assert runtime.excluded(_rid(runtime, phone))
     assert runtime.excluded(_rid(runtime, mirror))
     assert runtime.excluded(_rid(runtime, charger))
@@ -63,10 +75,10 @@ async def test_discovery_rules(hass: HomeAssistant, ha_deps, add_battery, notifi
     assert runtime.records[_rid(runtime, flag)]["kind"] == "binary"
     # Pas de capteur d'âge pour une pile binaire
     assert hass.states.get("sensor.battery_brief_battery_age_door") is not None
-    assert hass.states.get("sensor.battery_brief_pending_questions").state == "2"
+    assert hass.states.get("sensor.battery_brief_pending_questions").state == "3"
     # Une seule réparation groupée pour les piles découvertes
     issue = ir.async_get(hass).async_get_issue(DOMAIN, "new_batteries")
-    assert issue is not None and issue.translation_placeholders == {"count": "2"}
+    assert issue is not None and issue.translation_placeholders == {"count": "3"}
 
 
 async def test_low_battery_notified_once(

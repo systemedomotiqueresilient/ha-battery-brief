@@ -109,10 +109,12 @@ class BatteryBriefConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             target = _check_target(user_input, errors)
             if not errors:
+                # Dernier écran : où retrouver la page (menu de gauche, ou Hub SDR).
                 return self.async_create_entry(
                     title=NAME,
                     data={CONF_ADMIN_NOTIFY_TARGET: target},
                     options=_settings(user_input),
+                    description="where_to_find",
                 )
         schema = vol.Schema(
             {

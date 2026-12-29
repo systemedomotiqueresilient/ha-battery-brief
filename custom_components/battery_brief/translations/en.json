@@ -21,6 +21,9 @@
     },
     "abort": {
       "single_instance_allowed": "Battery Brief is already configured."
+    },
+    "create_entry": {
+      "where_to_find": "Battery Brief is ready. Its page is in the **sidebar, under the name “Battery Brief”**.\n\nIf another SDR integration is already installed, Home Assistant offers to group their pages (Settings → Repairs): Battery Brief is then in **“Hub SDR”**, with its Batteries, Alerts and History sections.\n\nFirst step: tell it which batteries are new, in Settings → Repairs or at the top of its page."
     }
   },
   "options": {

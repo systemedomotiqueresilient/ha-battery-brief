@@ -338,7 +338,13 @@ class BatteryBriefRuntime:
         return (str(device.manufacturer or ""), str(device.model))
 
     def auto_excluded(self, rid: str) -> bool:
-        """Rechargeables exclus d'office : téléphones et appareils qui se rechargent."""
+        """Exclus d'office : rechargeables, recopies, et doublons d'un même appareil.
+
+        - téléphones (mobile_app) et appareils qui ont un capteur « en charge » ;
+        - capteurs recopiés par Battery Notes ;
+        - capteur binaire « pile basse » d'un appareil qui a aussi un niveau en %
+          (Matter, Zigbee2MQTT) : le niveau suffit, la pile n'est montrée qu'une fois.
+        """
         entry = self._registry_entry(rid)
         if entry is None:
             return False
@@ -346,9 +352,17 @@ class BatteryBriefRuntime:
             return True
         if not entry.device_id:
             return False
-        return any(
+        siblings = er.async_entries_for_device(er.async_get(self.hass), entry.device_id)
+        if any(
             (other.device_class or other.original_device_class) == BATTERY_CHARGING
-            for other in er.async_entries_for_device(er.async_get(self.hass), entry.device_id)
+            for other in siblings
+        ):
+            return True
+        if self.records[rid]["kind"] != model.KIND_BINARY:
+            return False
+        return any(
+            other.id in self.records and self.records[other.id]["kind"] == model.KIND_LEVEL
+            for other in siblings
         )
 
     def excluded(self, rid: str) -> bool:

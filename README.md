@@ -39,7 +39,7 @@ Copy `custom_components/battery_brief/` into `/config/custom_components/` and re
 
 ## Configuration
 
-*Settings → Devices & services → Add integration → Battery Brief*. Home Assistant 2026.3 or later.
+*Settings → Devices & services → Add integration → Battery Brief*. Home Assistant 2026.3 or later. The last screen tells you where to find its page: in the sidebar under its name, or in **Hub SDR** once the SDR pages are grouped.
 
 | Option | Effect | Default |
 |---|---|---|
@@ -102,7 +102,7 @@ Any entity of another integration, enabled and in the entity registry, that is:
 - a **sensor** with the *battery* device class, in % (Zigbee, Z-Wave, Matter, Bluetooth, ESPHome…);
 - a **binary sensor** with the *battery* device class ("battery low").
 
-Left out automatically, and can be included by hand: the mobile app (phones), devices that have a "battery charging" sensor (rechargeable), and the battery sensors created by Battery Notes (they copy another device's battery).
+Left out automatically, and can be included by hand: the mobile app (phones), devices that have a "battery charging" sensor (rechargeable), the battery sensors created by Battery Notes (they copy another device's battery), and the "battery low" binary sensor of a device that already reports its level in % (Matter and Zigbee2MQTT often give both).
 
 ## Known limitations
 

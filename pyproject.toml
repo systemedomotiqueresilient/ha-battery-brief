@@ -1,6 +1,6 @@
 [project]
 name = "ha-battery-brief"
-version = "0.1.0"
+version = "0.1.1"
 description = "Battery Brief: every battery of Home Assistant on one page."
 requires-python = ">=3.13"
 
