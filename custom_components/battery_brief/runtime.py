@@ -459,39 +459,16 @@ class BatteryBriefRuntime:
                 "translation_placeholders": {"count": str(new_count)},
                 "data": None,
             }
-        lang = _lang(self.hass)
-        pct = TEXTS[lang]["percent"]
         for rid, question in self.questions():
-            rec = self.records[rid]
-            name = self.name(rid)
-            if question == QUESTION_REPLACED:
-                change = rec["question_replaced"]
-                if change.get("from") is None:
-                    key = f"{ISSUE_REPLACED}_binary"
-                    placeholders = {"name": name}
-                else:
-                    key = ISSUE_REPLACED
-                    placeholders = {
-                        "name": name,
-                        "before": pct.format(value=_fmt(change["from"])),
-                        "after": pct.format(value=_fmt(change["to"])),
-                    }
-                wanted[f"{ISSUE_REPLACED}_{rid}"] = {
-                    "translation_key": key,
-                    "translation_placeholders": placeholders,
-                    "data": {"id": rid},
-                }
-            elif question == QUESTION_DEROGATION:
-                proposal = rec["proposal"]
-                wanted[f"{ISSUE_DEROGATION}_{rid}"] = {
-                    "translation_key": ISSUE_DEROGATION,
-                    "translation_placeholders": {
-                        "name": name,
-                        "extinction": pct.format(value=_fmt(proposal["extinction"])),
-                        "threshold": pct.format(value=proposal["threshold"]),
-                    },
-                    "data": {"id": rid},
-                }
+            if question == QUESTION_NEW:
+                continue
+            key, placeholders = self.question_placeholders(rid, question)
+            prefix = ISSUE_REPLACED if question == QUESTION_REPLACED else ISSUE_DEROGATION
+            wanted[f"{prefix}_{rid}"] = {
+                "translation_key": key,
+                "translation_placeholders": placeholders,
+                "data": {"id": rid},
+            }
         for issue_id, issue in wanted.items():
             ir.async_create_issue(
                 self.hass,
@@ -507,6 +484,27 @@ class BatteryBriefRuntime:
         for issue_id in self._issues - set(wanted):
             ir.async_delete_issue(self.hass, DOMAIN, issue_id)
         self._issues = set(wanted)
+
+    def question_placeholders(self, rid: str, question: str) -> tuple[str, dict[str, str]]:
+        """Clé de traduction et textes d'une question (réparation et fix flow)."""
+        rec = self.records[rid]
+        name = self.name(rid)
+        pct = TEXTS[_lang(self.hass)]["percent"]
+        if question == QUESTION_DEROGATION:
+            proposal = rec["proposal"]
+            return ISSUE_DEROGATION, {
+                "name": name,
+                "extinction": pct.format(value=_fmt(proposal["extinction"])),
+                "threshold": pct.format(value=proposal["threshold"]),
+            }
+        change = rec["question_replaced"]
+        if change.get("from") is None:
+            return f"{ISSUE_REPLACED}_binary", {"name": name}
+        return ISSUE_REPLACED, {
+            "name": name,
+            "before": pct.format(value=_fmt(change["from"])),
+            "after": pct.format(value=_fmt(change["to"])),
+        }
 
     def alerts(self, now: datetime | None = None) -> dict[str, str]:
         """Alertes actuelles (clé stable → texte), indisponibilités regroupées par passerelle."""

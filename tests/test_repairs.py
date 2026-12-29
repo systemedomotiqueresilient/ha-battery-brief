@@ -67,7 +67,11 @@ async def test_replaced_and_derogation_flows(
     flow = _bind(await async_create_fix_flow(hass, issue_id, {"id": rid}), hass, issue_id)
     assert isinstance(flow, QuestionFlow)
     form = await flow.async_step_init()
-    assert form["description_placeholders"] == {"name": "door"}
+    assert form["description_placeholders"] == {
+        "name": "door",
+        "extinction": "40%",
+        "threshold": "45%",
+    }
     assert (await flow.async_step_init({"answer": "confirm"}))[
         "type"
     ] is FlowResultType.CREATE_ENTRY

@@ -95,12 +95,11 @@
     },
     "new_batteries": {
       "title": "Battery Brief : {count} pile(s) à identifier",
-      "description": "Battery Brief a trouvé {count} pile(s). Dis-lui lesquelles sont neuves : leur durée de vie sera mesurée dès aujourd'hui. Les autres sont suivies aussi, mais leur premier cycle compte comme partiel et ne sert pas à juger l'appareil.",
       "fix_flow": {
         "step": {
           "init": {
             "title": "Quelles piles sont neuves ?",
-            "description": "Coche les appareils dont la pile vient d'être mise en place. Ne coche rien si tu ne sais pas.",
+            "description": "Battery Brief a trouvé {count} pile(s). Dis-lui lesquelles sont neuves : leur durée de vie sera mesurée dès aujourd'hui. Les autres sont suivies aussi, mais leur premier cycle compte comme partiel et ne sert pas à juger l'appareil.\n\nCoche les appareils dont la pile vient d'être mise en place. Ne coche rien si tu ne sais pas.",
             "data": {
               "new": "Piles neuves"
             }
@@ -113,12 +112,11 @@
     },
     "battery_replaced": {
       "title": "{name} : pile remplacée ?",
-      "description": "Le niveau de {name} est remonté de {before} à {after}. Si tu as changé la pile, Battery Brief clôt le cycle de l'ancienne et note la date.",
       "fix_flow": {
         "step": {
           "init": {
             "title": "{name} : pile remplacée ?",
-            "description": "Réponds pour que la durée de vie de la pile soit juste.",
+            "description": "Le niveau de {name} est remonté de {before} à {after}. Si tu as changé la pile, Battery Brief clôt le cycle de l'ancienne et note la date.\n\nRéponds pour que la durée de vie de la pile soit juste.",
             "data": {
               "answer": "Réponse"
             }
@@ -131,12 +129,11 @@
     },
     "battery_replaced_binary": {
       "title": "{name} : pile remplacée ?",
-      "description": "La pile de {name} n'est plus signalée basse. Si tu l'as changée, Battery Brief note la date.",
       "fix_flow": {
         "step": {
           "init": {
             "title": "{name} : pile remplacée ?",
-            "description": "Réponds pour que la durée de vie de la pile soit juste.",
+            "description": "La pile de {name} n'est plus signalée basse. Si tu l'as changée, Battery Brief note la date.\n\nRéponds pour que la durée de vie de la pile soit juste.",
             "data": {
               "answer": "Réponse"
             }
@@ -149,12 +146,11 @@
     },
     "threshold_derogation": {
       "title": "{name} s'éteint vers {extinction}",
-      "description": "{name} a cessé de répondre alors qu'il annonçait encore {extinction} de pile, puis il est revenu avec une pile plus chargée : sa relève de niveau n'est pas fiable. Battery Brief propose de l'alerter à {threshold}, au-dessus de la plage normale (10 à 30 %). Ce seuil restera bloqué jusqu'au prochain changement de pile.",
       "fix_flow": {
         "step": {
           "init": {
             "title": "Seuil dérogé pour {name}",
-            "description": "Si tu refuses, le seuil de cet appareil passe à 30 %, le maximum de la plage.",
+            "description": "{name} a cessé de répondre alors qu'il annonçait encore {extinction} de pile, puis il est revenu avec une pile plus chargée : sa relève de niveau n'est pas fiable. Battery Brief propose de l'alerter à {threshold}, au-dessus de la plage normale (10 à 30 %). Ce seuil restera bloqué jusqu'au prochain changement de pile.\n\nSi tu refuses, le seuil de cet appareil passe à 30 %, le maximum de la plage.",
             "data": {
               "answer": "Réponse"
             }

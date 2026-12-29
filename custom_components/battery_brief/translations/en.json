@@ -95,12 +95,11 @@
     },
     "new_batteries": {
       "title": "Battery Brief: {count} battery(ies) to identify",
-      "description": "Battery Brief found {count} battery(ies). Tell it which ones are new: their lifetime is measured from today. The others are tracked too, but their first cycle counts as partial and is not used to judge the device.",
       "fix_flow": {
         "step": {
           "init": {
             "title": "Which batteries are new?",
-            "description": "Tick the devices whose battery has just been fitted. Tick nothing if you don't know.",
+            "description": "Battery Brief found {count} battery(ies). Tell it which ones are new: their lifetime is measured from today. The others are tracked too, but their first cycle counts as partial and is not used to judge the device.\n\nTick the devices whose battery has just been fitted. Tick nothing if you don't know.",
             "data": {
               "new": "New batteries"
             }
@@ -113,12 +112,11 @@
     },
     "battery_replaced": {
       "title": "{name}: battery replaced?",
-      "description": "The level of {name} went up from {before} to {after}. If you changed the battery, Battery Brief closes the old battery's cycle and records the date.",
       "fix_flow": {
         "step": {
           "init": {
             "title": "{name}: battery replaced?",
-            "description": "Answer so that the battery lifetime is right.",
+            "description": "The level of {name} went up from {before} to {after}. If you changed the battery, Battery Brief closes the old battery's cycle and records the date.\n\nAnswer so that the battery lifetime is right.",
             "data": {
               "answer": "Answer"
             }
@@ -131,12 +129,11 @@
     },
     "battery_replaced_binary": {
       "title": "{name}: battery replaced?",
-      "description": "The battery of {name} is no longer reported low. If you changed it, Battery Brief records the date.",
       "fix_flow": {
         "step": {
           "init": {
             "title": "{name}: battery replaced?",
-            "description": "Answer so that the battery lifetime is right.",
+            "description": "The battery of {name} is no longer reported low. If you changed it, Battery Brief records the date.\n\nAnswer so that the battery lifetime is right.",
             "data": {
               "answer": "Answer"
             }
@@ -149,12 +146,11 @@
     },
     "threshold_derogation": {
       "title": "{name} shuts down around {extinction}",
-      "description": "{name} stopped responding while it still reported {extinction} of battery, then came back with a fuller battery: its level reading is not reliable. Battery Brief suggests alerting at {threshold}, above the normal range (10 to 30%). This threshold stays locked until the next battery change.",
       "fix_flow": {
         "step": {
           "init": {
             "title": "Derogated threshold for {name}",
-            "description": "If you refuse, this device's threshold becomes 30%, the top of the range.",
+            "description": "{name} stopped responding while it still reported {extinction} of battery, then came back with a fuller battery: its level reading is not reliable. Battery Brief suggests alerting at {threshold}, above the normal range (10 to 30%). This threshold stays locked until the next battery change.\n\nIf you refuse, this device's threshold becomes 30%, the top of the range.",
             "data": {
               "answer": "Answer"
             }

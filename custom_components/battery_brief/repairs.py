@@ -118,7 +118,7 @@ class QuestionFlow(RepairsFlow):
         return self.async_show_form(
             step_id="init",
             data_schema=schema,
-            description_placeholders={"name": runtime.name(self._rid)},
+            description_placeholders=runtime.question_placeholders(self._rid, self._question)[1],
         )
 
 

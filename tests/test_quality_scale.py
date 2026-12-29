@@ -69,6 +69,14 @@ def test_translations_have_same_keys() -> None:
     assert not (INTEGRATION / "strings.json").exists()
 
 
+def test_fixable_issues_have_no_description() -> None:
+    """hassfest : une réparation avec fix_flow n'a pas de description propre (exclusion)."""
+    for lang in ("en", "fr"):
+        data = json.loads((INTEGRATION / f"translations/{lang}.json").read_text(encoding="utf-8"))
+        for key, issue in data["issues"].items():
+            assert not ("fix_flow" in issue and "description" in issue), f"{lang}: {key}"
+
+
 def test_french_uses_tu() -> None:
     """Règle SDR du 2026-12-26 : le lecteur est tutoyé, jamais vouvoyé."""
     fr = (INTEGRATION / "translations/fr.json").read_text(encoding="utf-8")
