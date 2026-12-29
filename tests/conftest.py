@@ -172,5 +172,14 @@ def no_frontend_files():
     """Le JavaScript n'est pas servi pendant les tests (pas de serveur http)."""
     from unittest.mock import AsyncMock, patch  # noqa: PLC0415
 
-    with patch("custom_components.battery_brief._async_register_frontend", new=AsyncMock()):
+    # Le socle hub_sdr sert aussi ses fichiers quand hass.http existe : dans les tests
+    # WebSocket, le serveur de test est déjà démarré (routeur figé), d'où une erreur
+    # selon l'ordre des tâches. Les fichiers statiques ne sont pas testés ici.
+    with (
+        patch("custom_components.battery_brief._async_register_frontend", new=AsyncMock()),
+        patch(
+            "custom_components.battery_brief.hub_sdr._async_serve_static",
+            new=AsyncMock(),
+        ),
+    ):
         yield
