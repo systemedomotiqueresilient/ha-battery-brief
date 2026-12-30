@@ -16,13 +16,12 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
-    EVENT_HOMEASSISTANT_STARTED,
     PERCENTAGE,
     STATE_ON,
     STATE_UNAVAILABLE,
     STATE_UNKNOWN,
 )
-from homeassistant.core import CoreState, Event, HomeAssistant, State, callback
+from homeassistant.core import Event, HomeAssistant, State, callback
 from homeassistant.helpers import (
     device_registry as dr,
     entity_registry as er,
@@ -34,6 +33,7 @@ from homeassistant.helpers.event import (
     async_track_state_change_event,
     async_track_time_interval,
 )
+from homeassistant.helpers.start import async_at_started
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
@@ -160,12 +160,11 @@ class BatteryBriefRuntime:
             self.hass.bus.async_listen(er.EVENT_ENTITY_REGISTRY_UPDATED, self._on_registry)
         )
         self._unsubs.append(async_track_time_interval(self.hass, self._on_interval, CHECK_INTERVAL))
-        if self.hass.state is not CoreState.running:
-            # Au démarrage de HA, toutes les intégrations ne sont pas encore
-            # chargées : on refait une découverte une fois HA démarré.
-            self._unsubs.append(
-                self.hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, self._on_started)
-            )
+        # Au démarrage de HA, toutes les intégrations ne sont pas encore chargées :
+        # on refait une découverte une fois HA démarré (tout de suite s'il l'est déjà).
+        # async_at_started rend une désinscription sûre même après l'événement
+        # (remarque de la revue du catalogue).
+        self._unsubs.append(async_at_started(self.hass, self._on_started))
         await self.async_refresh()
 
     async def async_stop(self) -> None:
@@ -192,7 +191,7 @@ class BatteryBriefRuntime:
         self.store.async_delay_save(self._data, 5)
 
     @callback
-    def _on_started(self, _event: Event) -> None:
+    def _on_started(self, _hass: HomeAssistant) -> None:
         self._schedule_discover()
 
     # ------------------------------------------------------------- découverte

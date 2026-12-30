@@ -7,10 +7,9 @@ Intégration Home Assistant personnalisée (domaine `battery_brief`, dépôt `sy
 
 Fiche de référence : carnet Evernote « HA Intégrations – Synchro IA », **note 20** (décisions de Mathieu, sections 5 à 10). La lire avant tout changement. Journal entre agents : note 02. Règles communes : note 00.
 
-## Statut et gel
-- Nom vérifié libre le 2026-12-02 et le 2026-12-29 (HACS default, cœur HA, GitHub ; domaines HACS non joignables depuis le bac à sable). **Revérifier juste avant la PR hacs/default.**
-- v0.1.0 : version de la demande d'entrée au catalogue. Décision de Mathieu (2026-12-29) : la demande part après un premier essai concluant ; à partir de là, **gel** jusqu'à la fusion (seules corrections, conformité, documentation et réponses à la revue sont permises).
-- Pendant la revue : ne jamais commenter la PR. Après une demande de changements ET après chaque fusion d'une autre PR, faire vérifier à Mathieu sur la page de la PR : (1) pas en brouillon, (2) pas de conflit dans « Merge info », (3) contrôles au vert. Jamais « Update branch ».
+## Statut
+- **Au catalogue du Marketplace depuis le 2026-12-30** (PR hacs/default #17588, fusionnée par frenck sur la 0.1.1). Nom et domaine figés. Gel levé.
+- Remarque de la revue corrigée en 0.1.2 : découverte au démarrage par `async_at_started` (helpers.start), jamais `async_listen_once` dont la désinscription échoue après l'événement.
 
 ## Architecture
 | Fichier | Rôle |

@@ -15,7 +15,7 @@ Battery Brief finds the battery entities of your devices on its own, including t
 - **Readings you can trust**: a device that goes silent and comes back with a much fuller battery is flagged as an unreliable reading, and its threshold follows.
 - **Battery life**: each battery's age, drain per day and a warning when a device drains its battery far faster than expected or than identical devices.
 
-**Status:** Submitted to the Marketplace catalog, under review.
+**Status:** In the Marketplace catalog.
 
 📖 **Integration page** (in French): <https://www.systemedomotiqueresilient.fr/integrations/battery-brief/>
 
@@ -25,8 +25,6 @@ Battery Brief finds the battery entities of your devices on its own, including t
 ### Marketplace (Home Assistant 2026.11+)
 
 *Settings → Marketplace* → search for **Battery Brief** → Install.
-
-While it is not in the catalog yet: *Settings → Marketplace* → **Add from link** (top right) → `https://github.com/systemedomotiqueresilient/ha-battery-brief` → Add. The Marketplace asks you to connect a GitHub account to add a custom repository.
 
 ### HACS (Home Assistant before 2026.11)
 

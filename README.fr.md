@@ -17,7 +17,7 @@ Battery Brief trouve tout seul les entités pile de tes appareils, y compris cel
 - **Des relèves fiables** : un appareil qui se tait puis revient avec une pile bien plus chargée est signalé comme relève peu fiable, et son seuil suit.
 - **Durée de vie des piles** : l'âge de chaque pile, sa baisse par jour, et un avertissement quand un appareil vide sa pile bien plus vite que prévu ou que des appareils identiques.
 
-**Statut :** demande d'entrée au catalogue du Marketplace déposée, en cours de revue.
+**Statut :** au catalogue du Marketplace.
 
 📖 **Page de l'intégration** : <https://www.systemedomotiqueresilient.fr/integrations/battery-brief/>
 
@@ -27,8 +27,6 @@ Battery Brief trouve tout seul les entités pile de tes appareils, y compris cel
 ### Marketplace (Home Assistant 2026.11 et plus)
 
 *Paramètres → Marketplace* → cherche **Battery Brief** → Installer.
-
-Tant qu'elle n'est pas au catalogue : *Paramètres → Marketplace* → **Ajouter grâce à un lien** (en haut à droite) → `https://github.com/systemedomotiqueresilient/ha-battery-brief` → Ajouter. Le Marketplace demande de connecter un compte GitHub pour ajouter un dépôt personnalisé.
 
 ### HACS (Home Assistant avant 2026.11)
 

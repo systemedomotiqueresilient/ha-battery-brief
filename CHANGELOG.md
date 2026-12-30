@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon [SemVer](https://semver.org/lang/fr/).
 
+## [0.1.2] - 2026-12-30
+
+Battery Brief est au catalogue du Marketplace depuis le 30 décembre 2026.
+
+### Corrigé
+- La découverte relancée au démarrage de Home Assistant passe par `async_at_started` : recharger l'intégration après le démarrage (par exemple après un changement d'options) ne journalise plus l'erreur « Unable to remove unknown job listener » (remarque de la revue du catalogue).
+
 ## [0.1.1] - 2026-12-29
 
 Retours du premier essai réel.

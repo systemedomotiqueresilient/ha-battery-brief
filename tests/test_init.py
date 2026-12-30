@@ -291,6 +291,22 @@ async def test_started_later_rediscovers(
     assert len(runtime.records) == 1
 
 
+async def test_reload_after_start_logs_no_error(
+    hass: HomeAssistant, ha_deps, add_battery, caplog
+) -> None:
+    """Revue du catalogue : recharger après le démarrage ne doit rien journaliser en erreur."""
+    hass.set_state(CoreState.starting)
+    add_battery("door", "70")
+    entry = await setup_entry(hass)
+    hass.set_state(CoreState.running)
+    hass.bus.async_fire(EVENT_HOMEASSISTANT_STARTED)
+    await hass.async_block_till_done()
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert "Unable to remove unknown job listener" not in caplog.text
+    assert not [r for r in caplog.records if r.levelname in ("ERROR", "CRITICAL")]
+
+
 async def test_names_and_integration_title(hass: HomeAssistant, ha_deps, add_battery) -> None:
     door = add_battery("door", "80")
     registry = er.async_get(hass)

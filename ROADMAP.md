@@ -4,7 +4,7 @@ Historique des versions : [CHANGELOG.md](CHANGELOG.md).
 
 ## En cours
 
-- Premier essai réel chez Mathieu (instance de test RPi 4, puis production), avec le capteur de porte qui vide ses piles très vite comme cas réel. La demande d'entrée au catalogue part après cet essai concluant ; ensuite, gel jusqu'à la fusion.
+- Suivi en réel du capteur de porte qui vide ses piles très vite (pile neuve posée pour l'essai) : vérifier la détection « à surveiller » et ajuster les réglages choisis pour la 0.1 (remontée de 25 points, marge de 5 points, facteur 3).
 
 ## Prévu
 
@@ -22,4 +22,5 @@ Historique des versions : [CHANGELOG.md](CHANGELOG.md).
 ## Jalons
 
 - 2026-12-02 : idée et nom validés par Mathieu (fiche Evernote 20), nom vérifié libre.
-- 2026-12-29 : nom revérifié libre (HACS default, cœur HA, GitHub), v0.1.0 développée.
+- 2026-12-29 : nom revérifié libre (HACS default, cœur HA, GitHub), v0.1.0 développée, essai réel, v0.1.1, demande d'entrée au catalogue.
+- 2026-12-30 : au catalogue du Marketplace.
