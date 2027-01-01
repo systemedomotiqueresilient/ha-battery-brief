@@ -10,6 +10,7 @@ Fiche de référence : carnet Evernote « HA Intégrations – Synchro IA », **
 ## Statut
 - **Au catalogue du Marketplace depuis le 2026-12-30** (PR hacs/default #17588, fusionnée par frenck sur la 0.1.1). Nom et domaine figés. Gel levé.
 - Remarque de la revue corrigée en 0.1.2 : découverte au démarrage par `async_at_started` (helpers.start), jamais `async_listen_once` dont la désinscription échoue après l'événement.
+- Appareils identiques (0.1.3) : comparer sur (fabricant, `model_id`) quand il existe, sinon (fabricant, `model`) ; sous Zigbee2MQTT, `model` est une description commune (« Contact sensor »).
 
 ## Architecture
 | Fichier | Rôle |

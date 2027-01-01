@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon [SemVer](https://semver.org/lang/fr/).
 
+## [0.1.3] - 2027-01-01
+
+Retour de l'essai de terrain sur des capteurs d'ouverture Sonoff.
+
+### Corrigé
+- Appareils identiques : la comparaison des vitesses de baisse se fait sur le fabricant et la référence de l'appareil quand Home Assistant la connaît, sinon sur le fabricant et le modèle comme avant. Sous Zigbee2MQTT, le modèle n'est qu'une description commune à plusieurs produits (« Contact sensor ») : un SNZB-04 et un SNZB-04P, aux piles très différentes, ne sont plus comparés entre eux.
+
 ## [0.1.2] - 2026-12-30
 
 Battery Brief est au catalogue du Marketplace depuis le 30 décembre 2026.

@@ -347,6 +347,31 @@ async def test_suspect_compared_with_identical_devices(
     assert runtime.rate_info(_rid(runtime, slow))["suspect"] is None
 
 
+async def test_identical_devices_use_reference_when_known(
+    hass: HomeAssistant, ha_deps, add_battery, freezer
+) -> None:
+    """Même modèle affiché mais références différentes : pas comparés (Zigbee2MQTT)."""
+    fast = add_battery("fast", "100", model="Contact sensor", model_id="SNZB-04")
+    twin = add_battery("twin", "100", model="Contact sensor", model_id="SNZB-04")
+    other = add_battery("other", "100", model="Contact sensor", model_id="SNZB-04P")
+    entry = await setup_entry(hass)
+    runtime: BatteryBriefRuntime = entry.runtime_data
+    assert runtime.device_model(_rid(runtime, fast)) == ("Acme", "SNZB-04")
+    assert runtime.device_model(_rid(runtime, other)) == ("Acme", "SNZB-04P")
+    await runtime.async_answer_new([_rid(runtime, rid) for rid in (fast, twin, other)])
+    attrs = {"device_class": "battery", "unit_of_measurement": "%"}
+    for day in range(1, 11):
+        freezer.tick(timedelta(days=1))
+        hass.states.async_set(fast, str(100 - 3 * day), attrs)
+        hass.states.async_set(twin, str(100 - 2.5 * day), attrs)
+        hass.states.async_set(other, str(100 - day * 0.6), attrs)
+        await hass.async_block_till_done()
+    # Le SNZB-04P, à la pile bien plus durable, n'entre pas dans la comparaison.
+    info = runtime.rate_info(_rid(runtime, fast))
+    assert info["peers"] == 1 and info["suspect"] is None
+    assert runtime.rate_info(_rid(runtime, other))["peers"] == 0
+
+
 async def test_other_domain_battery_class_is_ignored(hass: HomeAssistant, ha_deps) -> None:
     other = MockConfigEntry(domain="demo")
     other.add_to_hass(hass)

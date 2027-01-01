@@ -332,9 +332,14 @@ class BatteryBriefRuntime:
         if not entry or not entry.device_id:
             return None
         device = dr.async_get(self.hass).async_get(entry.device_id)
-        if not device or not device.model:
+        if not device:
             return None
-        return (str(device.manufacturer or ""), str(device.model))
+        # La référence (model_id) prime : sous Zigbee2MQTT, « modèle » n'est
+        # qu'une description commune à plusieurs produits (« Contact sensor »).
+        model = device.model_id or device.model
+        if not model:
+            return None
+        return (str(device.manufacturer or ""), str(model))
 
     def auto_excluded(self, rid: str) -> bool:
         """Exclus d'office : rechargeables, recopies, et doublons d'un même appareil.

@@ -128,6 +128,7 @@ def add_battery(hass: HomeAssistant) -> Callable[..., str]:
         domain: str = "sensor",
         platform: str = "zha",
         model: str = "Door sensor",
+        model_id: str | None = None,
         manufacturer: str = "Acme",
         unit: str | None = "%",
         device_class: str = "battery",
@@ -138,6 +139,7 @@ def add_battery(hass: HomeAssistant) -> Callable[..., str]:
             name=name,
             manufacturer=manufacturer,
             model=model,
+            model_id=model_id,
         )
         entity = er.async_get(hass).async_get_or_create(
             domain,
