@@ -91,7 +91,7 @@ A battery changed early (device silent for a few minutes) is a normal replacemen
 
 ### Battery life and devices to watch
 
-Battery Brief keeps one reading per day for the battery in place and computes its drain in % per day once there are at least 7 days and 5 points of drop. A device is flagged **to watch** when its battery drains **3 times faster** than the lifetime announced by its maker (optional, set on the page) or than the median of identical devices (same maker and model) in your installation. Typical causes: a device that reports too often, or a weak radio link that makes it repeat itself.
+Battery Brief keeps one reading per day for the battery in place and computes its drain in % per day once there are at least 7 days and 5 points of drop. A massive drop is caught sooner: at least 20 points lost since the first reading of the battery, after 12 hours or more. A device is flagged **to watch** when its battery would be empty in less than 10 days (10% a day or more), or drains **3 times faster** than the lifetime announced by its maker (optional, set on the page) or than the median of identical devices (same maker and reference, or model when the reference is unknown) in your installation. The admin phone is told once per battery. Typical causes: a device that reports too often, or a weak radio link that makes it repeat itself.
 
 ## Supported devices
 

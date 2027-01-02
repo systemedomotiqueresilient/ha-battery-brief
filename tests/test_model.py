@@ -261,8 +261,10 @@ def test_drain_rate_needs_days_and_drop() -> None:
     model.on_level(r, 99, T0 + timedelta(days=10), 15, 24)
     assert model.drain_rate(r) is None  # baisse de 1 point seulement
     r2 = rec(100)
-    model.on_level(r2, 80, T0 + timedelta(days=3), 15, 24)
-    assert model.drain_rate(r2) is None  # 3 jours seulement
+    model.on_level(r2, 85, T0 + timedelta(days=3), 15, 24)
+    assert model.drain_rate(r2) is None  # 3 jours seulement (et moins de 20 points)
+    model.on_level(r2, 80, T0 + timedelta(days=3, hours=1), 15, 24)
+    assert model.drain_rate(r2) is not None  # 20 points : baisse rapide (0.1.4)
 
 
 def test_status_unknown_and_unavailable_for() -> None:
@@ -273,3 +275,69 @@ def test_status_unknown_and_unavailable_for() -> None:
     assert model.parse(None) is None
     model.answer_replaced(r, ANSWER_YES, T0)  # aucune question : rien
     assert r["cycles"] == []
+
+
+def test_fast_drop_real_case_snzb04() -> None:
+    """Essai de terrain : SNZB-04 défectueux, 100 % → 11,5 % en 19 h (cycle complet)."""
+    r = rec(100)
+    model.answer_new(r, True)
+    model.on_level(r, 60, T0 + timedelta(hours=6), 15, 24)
+    # Avant 12 h : pas encore de vitesse, même avec 40 points perdus.
+    assert model.fast_drop(r) is None
+    assert model.drain_rate(r) is None
+    model.on_level(r, 11.5, T0 + timedelta(hours=19), 15, 24)
+    assert model.fast_drop(r) == (88.5, 19.0)
+    rate = model.drain_rate(r)
+    assert rate == pytest.approx(88.5 / (19 / 24))
+    # Sans autonomie annoncée ni appareil identique : « baisse rapide ».
+    assert model.suspicion(r, rate, []) == "fast"
+
+
+def test_fast_drop_needs_twenty_points() -> None:
+    r = rec(100)
+    model.answer_new(r, True)
+    model.on_level(r, 81, T0 + timedelta(hours=20), 15, 24)
+    assert model.fast_drop(r) is None
+    assert model.drain_rate(r) is None
+
+
+def test_end_of_life_cliff_is_not_fast() -> None:
+    """Chute normale d'une pile bouton après des mois : moyenne lente, rien à signaler."""
+    r = rec(100)
+    model.answer_new(r, True)
+    model.on_level(r, 90, T0 + timedelta(days=290), 15, 24)
+    model.on_level(r, 5, T0 + timedelta(days=300), 15, 24)
+    rate = model.drain_rate(r)
+    assert rate == pytest.approx(95 / 300)
+    assert model.suspicion(r, rate, []) is None
+
+
+def test_fast_drop_on_partial_cycle_is_shown_not_judged() -> None:
+    r = rec(100)  # pile pas forcément neuve
+    model.on_level(r, 50, T0 + timedelta(hours=24), 15, 24)
+    rate = model.drain_rate(r)
+    assert rate == pytest.approx(50.0)
+    assert model.suspicion(r, rate, []) is None
+
+
+def test_cycle_started_before_first_mark_uses_next_reading() -> None:
+    """Cycle commencé avant la 0.1.4 : le repère est la première mesure reçue ensuite."""
+    r = rec(None)
+    model.answer_new(r, True)
+    assert "first_level" not in r["cycle"]
+    model.on_level(r, 70, T0 + timedelta(days=3), 15, 24)
+    assert r["cycle"]["first_level"] == 70
+    model.on_level(r, 45, T0 + timedelta(days=3, hours=13), 15, 24)
+    assert model.fast_drop(r) == (25.0, 13.0)
+
+
+def test_replaced_battery_starts_new_mark() -> None:
+    r = rec(30)
+    model.answer_new(r, True)
+    model.on_level(r, 100, T0 + timedelta(days=40), 15, 24)
+    model.answer_replaced(r, ANSWER_YES, T0 + timedelta(days=40, hours=1))
+    assert r["cycle"]["first_level"] == 100
+    assert r["cycle"]["first_at"] == model.iso(T0 + timedelta(days=40))
+    model.on_level(r, 70, T0 + timedelta(days=41), 15, 24)
+    assert model.fast_drop(r) == (30.0, 24.0)
+    assert model.suspicion(r, model.drain_rate(r), []) == "fast"

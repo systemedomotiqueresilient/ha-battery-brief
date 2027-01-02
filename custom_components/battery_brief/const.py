@@ -5,7 +5,7 @@ from typing import Final
 
 DOMAIN: Final = "battery_brief"
 NAME: Final = "Battery Brief"
-VERSION: Final = "0.1.3"
+VERSION: Final = "0.1.4"
 
 # Réglages de l'intégration (options)
 CONF_DEFAULT_THRESHOLD: Final = "default_threshold"
@@ -36,6 +36,12 @@ HYSTERESIS: Final = 5
 SUSPECT_FACTOR: Final = 3.0
 RATE_MIN_DAYS: Final = 7
 RATE_MIN_DROP: Final = 5.0
+# Baisse rapide : calculée avant RATE_MIN_DAYS jours quand la pile a perdu au moins
+# FAST_MIN_DROP points depuis la première mesure du cycle, après FAST_MIN_HOURS heures.
+FAST_MIN_HOURS: Final = 12
+FAST_MIN_DROP: Final = 20.0
+# Une pile qui se viderait en moins de 10 jours est anormale pour tout appareil.
+FAST_RATE: Final = 10.0
 DAYS_PER_MONTH: Final = 30.44
 
 # Indisponibilité groupée : au moins GATEWAY_MIN piles d'une même intégration,

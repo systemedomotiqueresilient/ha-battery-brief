@@ -27,6 +27,10 @@ const I18N = {
     biased: "Relève peu fiable : s'éteint vers {level} %",
     suspect_maker: "La pile baisse bien plus vite que l'autonomie annoncée : appareil défaillant ou mal réglé ?",
     suspect_peers: "La pile baisse bien plus vite que sur les appareils identiques : appareil défaillant ou mal réglé ?",
+    suspect_fast: "La pile a perdu {points} points en {duration} : appareil défaillant ?",
+    suspect_fast_plain: "La pile baisse de plus de 10 % par jour : appareil défaillant ?",
+    hours: "{value} h",
+    days: "{value} j",
     excluded: "Exclure de Battery Brief",
     autonomy: "Autonomie annoncée par le fabricant (mois)",
     autonomy_hint: "Facultatif : sert à repérer une pile qui fond.",
@@ -84,6 +88,10 @@ const I18N = {
     biased: "Unreliable reading: shuts down around {level}%",
     suspect_maker: "The battery drains much faster than the announced lifetime: faulty or badly set device?",
     suspect_peers: "The battery drains much faster than on identical devices: faulty or badly set device?",
+    suspect_fast: "The battery lost {points} points in {duration}: faulty device?",
+    suspect_fast_plain: "The battery drops by more than 10% a day: faulty device?",
+    hours: "{value} h",
+    days: "{value} d",
     excluded: "Exclude from Battery Brief",
     autonomy: "Lifetime announced by the maker (months)",
     autonomy_hint: "Optional: helps spot a battery that drains too fast.",
@@ -503,6 +511,19 @@ class BatteryBriefPanel extends HTMLElement {
     return bar;
   }
 
+  _suspectText(b) {
+    const t = this._t;
+    if (b.suspect === "fast" && b.fast) {
+      const hours = b.fast.hours;
+      const duration = hours < 48
+        ? fill(t.hours, { value: Math.round(hours) })
+        : fill(t.days, { value: this._num(Math.round(hours / 2.4) / 10) });
+      return fill(t.suspect_fast, { points: Math.round(b.fast.points), duration });
+    }
+    if (b.suspect === "fast") return t.suspect_fast_plain;
+    return b.suspect === "maker" ? t.suspect_maker : t.suspect_peers;
+  }
+
   _badges(b) {
     const t = this._t;
     const badges = [];
@@ -510,7 +531,7 @@ class BatteryBriefPanel extends HTMLElement {
     if (b.status === "unavailable") badges.push(h("span", { class: "badge unavailable" }, fill(t.unavailable, { hours: Math.floor(b.unavailable_hours) })));
     else if (b.unavailable_hours !== null) badges.push(h("span", { class: "badge" }, fill(t.silent, { hours: Math.floor(b.unavailable_hours) })));
     if (b.biased) badges.push(h("span", { class: "badge biased" }, "⚠ ", fill(t.biased, { level: this._num(b.biased.extinction) })));
-    if (b.suspect) badges.push(h("span", { class: "badge suspect" }, "⚠ ", b.suspect === "maker" ? t.suspect_maker : t.suspect_peers));
+    if (b.suspect) badges.push(h("span", { class: "badge suspect" }, "⚠ ", this._suspectText(b)));
     if (b.kind === "level") badges.push(
       h("span", { class: "badge" }, `${t.threshold} : `, b.threshold_own === null && !b.derogation
         ? fill(t.threshold_default, { value: b.threshold })
@@ -572,7 +593,7 @@ class BatteryBriefPanel extends HTMLElement {
       [t.alerts_low, all.filter((b) => b.status === "low"), (b) => (b.level === null ? b.name : `${b.name} (${fill(t.percent, { value: this._num(b.level) })})`)],
       [t.alerts_unavailable, all.filter((b) => b.status === "unavailable"), (b) => `${b.name} (${fill(t.unavailable, { hours: Math.floor(b.unavailable_hours) })})`],
       [t.alerts_biased, all.filter((b) => b.biased), (b) => `${b.name} : ${fill(t.biased, { level: this._num(b.biased.extinction) })}`],
-      [t.alerts_suspect, all.filter((b) => b.suspect), (b) => `${b.name} : ${b.suspect === "maker" ? t.suspect_maker : t.suspect_peers}`],
+      [t.alerts_suspect, all.filter((b) => b.suspect), (b) => `${b.name} : ${this._suspectText(b)}`],
     ].filter(([, items]) => items.length);
     if (!groups.length) return h("div", { class: "card muted" }, t.alerts_none);
     return h(

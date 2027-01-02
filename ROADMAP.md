@@ -4,7 +4,7 @@ Historique des versions : [CHANGELOG.md](CHANGELOG.md).
 
 ## En cours
 
-- Suivi en réel du capteur de porte qui vide ses piles très vite (pile neuve posée pour l'essai) : vérifier la détection « à surveiller » et ajuster les réglages choisis pour la 0.1 (remontée de 25 points, marge de 5 points, facteur 3).
+- Suivi en réel des capteurs d'ouverture (essai commencé le 2027-01-01) : le SNZB-04 défectueux a perdu 88 points en 19 h ; la 0.1.4 repère ce cas sans attendre 7 jours. Réglages de la 0.1 à confirmer sur la durée (remontée de 25 points, marge de 5 points, facteur 3).
 
 ## Prévu
 
@@ -17,6 +17,8 @@ Historique des versions : [CHANGELOG.md](CHANGELOG.md).
 - Lien avec Device Passport : date d'achat de l'appareil à côté de la mise en service de la pile.
 - Type de pile lu dans les entités publiques de Battery Notes, s'il est installé.
 - Entités *nombre* de classe batterie.
+- Avertissement (triangle « ! ») invitant à saisir la référence précise d'un appareil quand Home Assistant ne la fournit pas, pour comparer les appareils identiques (idée de Mathieu, 2027-01-01).
+- Comparer le pourcentage à la tension quand l'appareil l'expose (Zigbee2MQTT) pour repérer un pourcentage incohérent.
 - Écart exact qui fait juger un appareil « à surveiller » (3 fois plus vite en 0.1.0) à ajuster d'après les premiers retours.
 
 ## Jalons

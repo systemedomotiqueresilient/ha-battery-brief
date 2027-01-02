@@ -93,7 +93,7 @@ Une pile changée en avance (appareil muet quelques minutes) est un remplacement
 
 ### Durée de vie et appareils à surveiller
 
-Battery Brief garde un relevé par jour pour la pile en place et calcule sa baisse en % par jour dès qu'il a au moins 7 jours et 5 points de baisse. Un appareil est signalé **à surveiller** quand sa pile baisse **3 fois plus vite** que l'autonomie annoncée par son fabricant (facultative, réglée dans la page) ou que la médiane des appareils identiques (même fabricant et même modèle) de ton installation. Causes fréquentes : un appareil qui remonte ses mesures trop souvent, ou une liaison radio faible qui le fait répéter.
+Battery Brief garde un relevé par jour pour la pile en place et calcule sa baisse en % par jour dès qu'il a au moins 7 jours et 5 points de baisse. Une baisse massive est repérée plus tôt : au moins 20 points perdus depuis la première mesure de la pile, après 12 heures ou plus. Un appareil est signalé **à surveiller** quand sa pile serait vide en moins de 10 jours (10 % par jour ou plus), ou baisse **3 fois plus vite** que l'autonomie annoncée par son fabricant (facultative, réglée dans la page) ou que la médiane des appareils identiques (même fabricant et même référence, ou même modèle quand la référence est inconnue) de ton installation. Le téléphone admin est prévenu une fois par pile. Causes fréquentes : un appareil qui remonte ses mesures trop souvent, ou une liaison radio faible qui le fait répéter.
 
 ## Appareils pris en charge
 

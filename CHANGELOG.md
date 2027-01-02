@@ -2,6 +2,15 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon [SemVer](https://semver.org/lang/fr/).
 
+## [0.1.4] - 2027-01-02
+
+Retour de l'essai de terrain : un capteur d'ouverture défectueux a perdu 88 points de pile en 19 heures sans être signalé, faute de 7 jours de mesures.
+
+### Ajouté
+- Baisse rapide : dès 12 heures après la première mesure de la pile et au moins 20 points perdus, la vitesse de baisse est calculée sans attendre 7 jours (moyenne depuis la première mesure, donc sans effet sur la chute normale d'une pile en fin de vie). Pour un cycle commencé avant cette version, le repère est la première mesure reçue après la mise à jour.
+- Appareil « à surveiller » quand sa pile serait vide en moins de 10 jours (au moins 10 % par jour), même sans autonomie annoncée ni appareil identique, avec un avertissement qui dit combien de points ont été perdus et en combien de temps. Un premier cycle partiel n'est toujours pas jugé.
+- Notification au téléphone admin quand un appareil devient « à surveiller », une seule fois par pile, dans le message groupé habituel.
+
 ## [0.1.3] - 2027-01-01
 
 Retour de l'essai de terrain sur des capteurs d'ouverture Sonoff.

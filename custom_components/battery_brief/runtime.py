@@ -80,6 +80,7 @@ TEXTS = {
         "unavailable": "{name} : ne répond plus depuis {hours} h",
         "gateway": "{count} appareils de {integration} ne répondent plus : vérifie la passerelle",
         "questions": "{count} question(s) en attente : ouvre Battery Brief",
+        "suspect": "{name} : pile qui baisse anormalement vite, appareil à surveiller",
         "percent": "{value} %",
     },
     "en": {
@@ -89,6 +90,7 @@ TEXTS = {
         "unavailable": "{name}: not responding for {hours} h",
         "gateway": "{count} devices of {integration} are not responding: check the gateway",
         "questions": "{count} question(s) waiting: open Battery Brief",
+        "suspect": "{name}: battery draining abnormally fast, device to watch",
         "percent": "{value}%",
     },
 }
@@ -390,8 +392,12 @@ class BatteryBriefRuntime:
                     and (peer := model.drain_rate(self.records[other])) is not None
                 ):
                     peers.append(peer)
+        fast = model.fast_drop(rec)
         return {
             "rate": None if rate is None else round(rate, 3),
+            "fast": None
+            if fast is None
+            else {"points": round(fast[0], 1), "hours": round(fast[1], 1)},
             "expected": model.expected_rate(rec),
             "peers": len(peers),
             "suspect": model.suspicion(rec, rate, peers),
@@ -561,6 +567,17 @@ class BatteryBriefRuntime:
                 )
         return items
 
+    def _suspect_alerts(self) -> dict[str, str]:
+        """Appareils « à surveiller » : une notification par cycle de pile."""
+        texts = TEXTS[_lang(self.hass)]
+        return {
+            f"suspect:{rid}:{self.records[rid]['cycle']['start']}": texts["suspect"].format(
+                name=self.name(rid)
+            )
+            for rid in self.active()
+            if self.rate_info(rid)["suspect"]
+        }
+
     def _integration_name(self, platform: str) -> str:
         for entry in self.hass.config_entries.async_entries(platform):
             return entry.title or platform
@@ -569,6 +586,7 @@ class BatteryBriefRuntime:
     async def _async_notify(self) -> None:
         """Un seul message groupé, seulement pour ce qui est nouveau (anti-répétition)."""
         items = self.alerts()
+        items.update(self._suspect_alerts())
         questions = {f"q:{q}:{rid}" for rid, q in self.questions()}
         current = set(items) | questions
         new = current - set(self.notified)

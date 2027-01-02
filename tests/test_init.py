@@ -110,6 +110,34 @@ async def test_low_battery_notified_once(
     assert view["status"] == "low" and view["level"] == 13.5
 
 
+async def test_fast_drain_notified_once_per_cycle(
+    hass: HomeAssistant, ha_deps, add_battery, notifications, freezer
+) -> None:
+    hass.config.language = "fr"
+    door = add_battery("porte", "100")
+    entry = await setup_entry(hass)
+    runtime: BatteryBriefRuntime = entry.runtime_data
+    rid = _rid(runtime, door)
+    await runtime.async_answer_new([rid])
+    attrs = {"device_class": "battery", "unit_of_measurement": "%"}
+    freezer.tick(timedelta(hours=19))
+    hass.states.async_set(door, "60", attrs)
+    await hass.async_block_till_done()
+    info = runtime.rate_info(rid)
+    assert info["suspect"] == "fast"
+    assert info["fast"] == {"points": 40.0, "hours": 19.0}
+    assert notifications[-1]["message"] == (
+        "porte : pile qui baisse anormalement vite, appareil à surveiller"
+    )
+    count = len(notifications)
+    hass.states.async_set(door, "50", attrs)
+    await hass.async_block_till_done()
+    await _tick(hass, freezer, timedelta(minutes=20))
+    assert len(notifications) == count  # pas de répétition dans le même cycle
+    view = runtime.battery_view(rid)
+    assert view["suspect"] == "fast" and view["fast"]["points"] == 50.0
+
+
 async def test_unavailable_and_gateway(
     hass: HomeAssistant, ha_deps, add_battery, notifications, freezer
 ) -> None:

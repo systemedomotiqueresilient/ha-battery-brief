@@ -32,6 +32,9 @@ from .const import (
     ANSWER_YES,
     DAYS_PER_MONTH,
     DEROGATION_MAX,
+    FAST_MIN_DROP,
+    FAST_MIN_HOURS,
+    FAST_RATE,
     HYSTERESIS,
     LEARNED_MARGIN,
     MAX_CYCLES,
@@ -188,6 +191,11 @@ def on_level(
     rec["last_level"] = level
     rec["last_seen"] = iso(now)
     add_sample(rec, level, now)
+    cycle = rec["cycle"]
+    if cycle.get("first_level") is None:
+        # Premier repère du cycle (y compris un cycle commencé avant la 0.1.4).
+        cycle["first_level"] = level
+        cycle["first_at"] = iso(now)
     if "replaced" in events:
         # La nouvelle pile ne doit pas rester « basse » en attendant la réponse.
         rec["low_active"] = False
@@ -255,6 +263,9 @@ def answer_replaced(rec: dict[str, Any], answer: str, now: datetime) -> None:
     at = parse(question.get("at")) or now
     _close_cycle(rec, at, question.get("from"))
     rec["cycle"] = {"start": iso(at), "partial": False}
+    if question.get("to") is not None:
+        rec["cycle"]["first_level"] = question["to"]
+        rec["cycle"]["first_at"] = iso(at)
     rec["question_new"] = False
     rec["low_active"] = False
     rec["samples"] = []
@@ -293,18 +304,41 @@ def pending_questions(rec: dict[str, Any]) -> list[str]:
     return questions
 
 
+def fast_drop(rec: dict[str, Any]) -> tuple[float, float] | None:
+    """(points perdus, heures) depuis la première mesure du cycle, si la baisse est massive.
+
+    Moyenne depuis le début du cycle : la chute normale d'une pile en fin de vie,
+    après des mois, ne donne pas une baisse rapide.
+    """
+    cycle = rec.get("cycle") or {}
+    first_level, first_at = cycle.get("first_level"), parse(cycle.get("first_at"))
+    last_level, last_seen = rec.get("last_level"), parse(rec.get("last_seen"))
+    if None in (first_level, first_at, last_level, last_seen):
+        return None
+    hours = (last_seen - first_at).total_seconds() / 3600
+    drop = float(first_level) - float(last_level)
+    if hours < FAST_MIN_HOURS or drop < FAST_MIN_DROP:
+        return None
+    return drop, hours
+
+
 def drain_rate(rec: dict[str, Any]) -> float | None:
     """Baisse moyenne en % par jour sur le cycle en cours, ou None si trop tôt."""
     samples = rec.get("samples") or []
     if len(samples) < 2:
-        return None
+        return _fast_rate(rec)
     first_day, first_level = date.fromisoformat(samples[0][0]), float(samples[0][1])
     last_day, last_level = date.fromisoformat(samples[-1][0]), float(samples[-1][1])
     days = (last_day - first_day).days
     drop = first_level - last_level
     if days < RATE_MIN_DAYS or drop < RATE_MIN_DROP:
-        return None
+        return _fast_rate(rec)
     return drop / days
+
+
+def _fast_rate(rec: dict[str, Any]) -> float | None:
+    fast = fast_drop(rec)
+    return None if fast is None else fast[0] / (fast[1] / 24)
 
 
 def expected_rate(rec: dict[str, Any]) -> float | None:
@@ -316,12 +350,14 @@ def expected_rate(rec: dict[str, Any]) -> float | None:
 
 
 def suspicion(rec: dict[str, Any], rate: float | None, peer_rates: list[float]) -> str | None:
-    """Pourquoi l'appareil est suspect ("maker" ou "peers"), ou None.
+    """Pourquoi l'appareil est suspect ("fast", "maker" ou "peers"), ou None.
 
     Un premier cycle partiel (pile pas forcément neuve) n'est jamais jugé.
     """
     if rate is None or rec["cycle"].get("partial"):
         return None
+    if rate >= FAST_RATE:
+        return "fast"
     expected = expected_rate(rec)
     if expected and rate > SUSPECT_FACTOR * expected:
         return "maker"
